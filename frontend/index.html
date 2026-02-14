@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Story Generator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📖 AI Story Generator</h1>
+            <p class="subtitle">Create magical stories with the power of AI</p>
+        </header>
+
+        <!-- Story Form -->
+        <section class="form-section">
+            <div class="form-grid">
+                <!-- Genre -->
+                <div class="form-group">
+                    <label for="genre">📚 Genre</label>
+                    <select id="genre">
+                        <option value="adventure">Adventure</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="science fiction">Science Fiction</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="fairy tale">Fairy Tale</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="horror">Horror</option>
+                        <option value="romance">Romance</option>
+                        <option value="fable">Fable</option>
+                    </select>
+                </div>
+
+                <!-- Age Group -->
+                <div class="form-group">
+                    <label for="age_group">👤 Age Group</label>
+                    <select id="age_group">
+                        <option value="children (5-8)">Children (5–8)</option>
+                        <option value="tweens (9-12)">Tweens (9–12)</option>
+                        <option value="teenagers (13-17)">Teenagers (13–17)</option>
+                        <option value="young adults">Young Adults</option>
+                        <option value="adults">Adults</option>
+                    </select>
+                </div>
+
+                <!-- Theme -->
+                <div class="form-group">
+                    <label for="theme">🎨 Theme</label>
+                    <select id="theme">
+                        <option value="friendship">Friendship</option>
+                        <option value="courage">Courage</option>
+                        <option value="love">Love</option>
+                        <option value="discovery">Discovery</option>
+                        <option value="overcoming fear">Overcoming Fear</option>
+                        <option value="good vs evil">Good vs Evil</option>
+                        <option value="self-discovery">Self-Discovery</option>
+                        <option value="nature">Nature</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                </div>
+
+                <!-- Length -->
+                <div class="form-group">
+                    <label for="length">📏 Length</label>
+                    <select id="length">
+                        <option value="short">Short (~200 words)</option>
+                        <option value="medium" selected>Medium (~500 words)</option>
+                        <option value="long">Long (~1000 words)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Custom Instructions -->
+            <div class="form-group full-width">
+                <label for="custom_instructions">✏️ Custom Instructions (optional)</label>
+                <textarea
+                    id="custom_instructions"
+                    rows="3"
+                    placeholder="e.g. Include a talking cat named Whiskers, set it in a magical forest..."
+                ></textarea>
+            </div>
+
+            <!-- Generate Button -->
+            <button id="generate-btn" class="btn-generate" onclick="generateStory()">
+                ✨ Generate Story
+            </button>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Crafting your story...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error" class="error-message hidden"></div>
+
+        <!-- Story Output -->
+        <section id="story-output" class="story-section hidden">
+            <div class="story-header">
+                <h2>📝 Your Story</h2>
+                <div class="story-meta">
+                    <span id="story-genre" class="badge"></span>
+                    <span id="story-age" class="badge"></span>
+                    <span id="story-theme" class="badge"></span>
+                    <span id="story-model" class="badge model-badge"></span>
+                </div>
+            </div>
+            <div id="story-text" class="story-text"></div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-action" onclick="copyStory()">📋 Copy</button>
+                <button class="btn-action" onclick="downloadStory()">💾 Download</button>
+                <button id="audio-btn" class="btn-action" onclick="generateAudio()">
+                    🔊 Listen
+                </button>
+            </div>
+
+            <!-- Audio Player -->
+            <div id="audio-player" class="audio-player hidden">
+                <audio id="story-audio" controls></audio>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <strong>Groq</strong> ⚡ &amp; <strong>gTTS</strong></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
